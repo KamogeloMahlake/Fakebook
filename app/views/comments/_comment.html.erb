@@ -1,17 +1,21 @@
-<div id="comment-<%= comment.id %>">
-  <div class="user-name">
-    <% if comment.user %>
-      <%= link_to comment.user.user_name, profile_path(comment.user.user_name) %>
-    <% end %>
-  </div>
-  <div class="comment-content">
-    <%= comment.content %>
-    <% if comment.user == current_user %>
-      <a id="comment-delete-<%= comment.id %>">
-          <%= csrf_meta_tag %>
-        <i class="fa fa-trash"></i>
-      </a>
-    <% end %> 
+<div id="comment-<%= comment.id %>" class="d-flex gap-2 mb-2">
+  <%= image_tag comment.user.image , style: "display: inline-block; width: 1.75rem; height: 1.75rem; border-radius: 50%; aspect-ratio: 1; object-fit: cover;", loading: :lazy %>
+  <div>
+    <div>
+      <% if comment.user %>
+        <%= link_to comment.user.user_name, profile_path(comment.user.user_name)%>
+      <% end %>
+    </div>
+
+    <div>
+      <%= comment.content %>
+      <% if comment.user == current_user %>
+        <a id="comment-delete-<%= comment.id %>">
+            <%= csrf_meta_tag %>
+          <i class="bi bi-x-lg"></i>
+        </a>
+      <% end %> 
+    </div>
   </div>
 </div>
 

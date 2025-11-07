@@ -34,10 +34,10 @@
     <div class="container text-center">
       <h3>Or sign in with:</h3>
         <div class="d-flex justify-content-center gap-3">
-          <%= button_to(user_google_oauth2_omniauth_authorize_path) do %>
+          <%= link_to(user_google_oauth2_omniauth_authorize_path) do %>
             <i class="bi bi-google" style="font-size: 2rem; color: #DB4437;"></i> 
           <% end%>
-          <%= button_to(user_github_omniauth_authorize_path) do %>
+          <%= link_to(user_github_omniauth_authorize_path) do %>
             <i class="bi bi-github" style="font-size: 2rem; color: #000000;"></i> 
           <% end%>
         </div>

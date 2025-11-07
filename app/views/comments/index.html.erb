@@ -1,1 +1,4 @@
-<%= render @comments, post: @post %>
+<h1 style="text-align: center;">Comments</h1>
+<div style="display: flex; justify-content: center; flex-direction: column; margin-top: 1rem; margin-left: auto; margin-right: auto; max-width: 600px;">
+    <%= render partial: 'comment', collection: @comments, as: :comment, locals: { post: @post } %>
+</div>
